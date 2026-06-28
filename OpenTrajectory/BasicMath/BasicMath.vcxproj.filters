@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="源文件">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\basic_math.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cminpack.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cminpackP.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Constants.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\f2c.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\MinpackSolver.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nlopt.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nlopt.hpp">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ODE45.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\PSO_DE_NLOPT.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\random_threads.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\snfilewrapper.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\snopt.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\snoptProblem.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\snoptsolver.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\MinPack\chkder.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\covar.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\covar1.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\dogleg.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\dpmpar.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\enorm.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\fdjac1.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\fdjac2.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\hybrd.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\hybrd1.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\hybrj.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\hybrj1.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\lmder.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\lmder1.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\lmdif.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\lmdif1.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\lmpar.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\lmstr.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\lmstr1.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\MinpackSolver.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\qform.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\qrfac.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\qrsolv.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\r1mpyq.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\r1updt.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MinPack\rwupdt.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\np02lib.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\npopt.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn02lib.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn03prnt.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn04wrap.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn05wrpa.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn05wrpb.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn05wrpc.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn05wrpn.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn10mach.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn12ampl.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn17util.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn20amat.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn25bfac.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn27lu77.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn30spec.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn35mps.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn37wrap.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn40bfil.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn50lp.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn55qp.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn56qncg.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn57qopt.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn60srch.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn65rmod.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn70nobj.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn80ncon.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn85hess.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn87sopt.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn90lmqn.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sn95fmqn.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\snblas.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\snfilewrapper.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\snopta.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\snoptb.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\snoptc.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\snoptProblem.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\snoptq.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\snoptsolver.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sq02lib.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\snopt\sqopt.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\basic_math.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ODE45.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\PSO_DE_NLOPT.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\random_threads.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{3c4a660a-c588-4065-8562-589fa2f8eeee}</ProjectGuid>
+    <RootNamespace>BasicMath</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="include\basic_math.h" />
+    <ClInclude Include="include\cminpack.h" />
+    <ClInclude Include="include\cminpackP.h" />
+    <ClInclude Include="include\Constants.h" />
+    <ClInclude Include="include\f2c.h" />
+    <ClInclude Include="include\MinpackSolver.h" />
+    <ClInclude Include="include\nlopt.h" />
+    <ClInclude Include="include\nlopt.hpp" />
+    <ClInclude Include="include\ODE45.h" />
+    <ClInclude Include="include\PSO_DE_NLOPT.h" />
+    <ClInclude Include="include\random_threads.h" />
+    <ClInclude Include="include\snfilewrapper.h" />
+    <ClInclude Include="include\snopt.h" />
+    <ClInclude Include="include\snoptProblem.h" />
+    <ClInclude Include="include\snoptsolver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\basic_math.cpp" />
+    <ClCompile Include="src\MinPack\chkder.c" />
+    <ClCompile Include="src\MinPack\covar.c" />
+    <ClCompile Include="src\MinPack\covar1.c" />
+    <ClCompile Include="src\MinPack\dogleg.c" />
+    <ClCompile Include="src\MinPack\dpmpar.c" />
+    <ClCompile Include="src\MinPack\enorm.c" />
+    <ClCompile Include="src\MinPack\fdjac1.c" />
+    <ClCompile Include="src\MinPack\fdjac2.c" />
+    <ClCompile Include="src\MinPack\hybrd.c" />
+    <ClCompile Include="src\MinPack\hybrd1.c" />
+    <ClCompile Include="src\MinPack\hybrj.c" />
+    <ClCompile Include="src\MinPack\hybrj1.c" />
+    <ClCompile Include="src\MinPack\lmder.c" />
+    <ClCompile Include="src\MinPack\lmder1.c" />
+    <ClCompile Include="src\MinPack\lmdif.c" />
+    <ClCompile Include="src\MinPack\lmdif1.c" />
+    <ClCompile Include="src\MinPack\lmpar.c" />
+    <ClCompile Include="src\MinPack\lmstr.c" />
+    <ClCompile Include="src\MinPack\lmstr1.c" />
+    <ClCompile Include="src\MinPack\MinpackSolver.cpp" />
+    <ClCompile Include="src\MinPack\qform.c" />
+    <ClCompile Include="src\MinPack\qrfac.c" />
+    <ClCompile Include="src\MinPack\qrsolv.c" />
+    <ClCompile Include="src\MinPack\r1mpyq.c" />
+    <ClCompile Include="src\MinPack\r1updt.c" />
+    <ClCompile Include="src\MinPack\rwupdt.c" />
+    <ClCompile Include="src\ODE45.cpp" />
+    <ClCompile Include="src\PSO_DE_NLOPT.cpp" />
+    <ClCompile Include="src\random_threads.cpp" />
+    <ClCompile Include="src\snopt\np02lib.c" />
+    <ClCompile Include="src\snopt\npopt.c" />
+    <ClCompile Include="src\snopt\sn02lib.c" />
+    <ClCompile Include="src\snopt\sn03prnt.c" />
+    <ClCompile Include="src\snopt\sn04wrap.c" />
+    <ClCompile Include="src\snopt\sn05wrpa.c" />
+    <ClCompile Include="src\snopt\sn05wrpb.c" />
+    <ClCompile Include="src\snopt\sn05wrpc.c" />
+    <ClCompile Include="src\snopt\sn05wrpn.c" />
+    <ClCompile Include="src\snopt\sn10mach.c" />
+    <ClCompile Include="src\snopt\sn12ampl.c" />
+    <ClCompile Include="src\snopt\sn17util.c" />
+    <ClCompile Include="src\snopt\sn20amat.c" />
+    <ClCompile Include="src\snopt\sn25bfac.c" />
+    <ClCompile Include="src\snopt\sn27lu77.c" />
+    <ClCompile Include="src\snopt\sn30spec.c" />
+    <ClCompile Include="src\snopt\sn35mps.c" />
+    <ClCompile Include="src\snopt\sn37wrap.c" />
+    <ClCompile Include="src\snopt\sn40bfil.c" />
+    <ClCompile Include="src\snopt\sn50lp.c" />
+    <ClCompile Include="src\snopt\sn55qp.c" />
+    <ClCompile Include="src\snopt\sn56qncg.c" />
+    <ClCompile Include="src\snopt\sn57qopt.c" />
+    <ClCompile Include="src\snopt\sn60srch.c" />
+    <ClCompile Include="src\snopt\sn65rmod.c" />
+    <ClCompile Include="src\snopt\sn70nobj.c" />
+    <ClCompile Include="src\snopt\sn80ncon.c" />
+    <ClCompile Include="src\snopt\sn85hess.c" />
+    <ClCompile Include="src\snopt\sn87sopt.c" />
+    <ClCompile Include="src\snopt\sn90lmqn.c" />
+    <ClCompile Include="src\snopt\sn95fmqn.c" />
+    <ClCompile Include="src\snopt\snblas.c" />
+    <ClCompile Include="src\snopt\snfilewrapper.c" />
+    <ClCompile Include="src\snopt\snopta.c" />
+    <ClCompile Include="src\snopt\snoptb.c" />
+    <ClCompile Include="src\snopt\snoptc.c" />
+    <ClCompile Include="src\snopt\snoptProblem.cpp" />
+    <ClCompile Include="src\snopt\snoptq.c" />
+    <ClCompile Include="src\snopt\snoptsolver.cpp" />
+    <ClCompile Include="src\snopt\sq02lib.c" />
+    <ClCompile Include="src\snopt\sqopt.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
