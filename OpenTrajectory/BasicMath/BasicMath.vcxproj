@@ -130,6 +130,7 @@
     <ClInclude Include="include\cminpackP.h" />
     <ClInclude Include="include\Constants.h" />
     <ClInclude Include="include\f2c.h" />
+    <ClInclude Include="include\Homotopy.h" />
     <ClInclude Include="include\MinpackSolver.h" />
     <ClInclude Include="include\nlopt.h" />
     <ClInclude Include="include\nlopt.hpp" />
@@ -143,6 +144,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\basic_math.cpp" />
+    <ClCompile Include="src\Homotopy.cpp" />
     <ClCompile Include="src\MinPack\chkder.c" />
     <ClCompile Include="src\MinPack\covar.c" />
     <ClCompile Include="src\MinPack\covar1.c" />

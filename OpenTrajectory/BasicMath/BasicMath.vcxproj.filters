@@ -30,6 +30,9 @@
     <ClInclude Include="include\f2c.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="include\Homotopy.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
     <ClInclude Include="include\MinpackSolver.h">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -264,6 +267,9 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\basic_math.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Homotopy.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\ODE45.cpp">
