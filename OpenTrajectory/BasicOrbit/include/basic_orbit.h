@@ -1,4 +1,4 @@
-#ifndef BASIC_ORBIT_H
+﻿#ifndef BASIC_ORBIT_H
 #define BASIC_ORBIT_H
 #include <stdio.h>
 #include "Constants.h"

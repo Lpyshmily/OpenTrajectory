@@ -1,4 +1,4 @@
-#ifndef _PSO_DE_H_
+﻿#ifndef _PSO_DE_H_
 #define _PSO_DE_H_
 #include<vector>
 #include "nlopt.hpp"

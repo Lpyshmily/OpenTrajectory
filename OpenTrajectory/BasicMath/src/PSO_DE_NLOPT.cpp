@@ -1,4 +1,4 @@
-#include "PSO_DE_NLOPT.h"
+﻿#include "PSO_DE_NLOPT.h"
 #include <iomanip>
 #include <iostream>
 #include "random_threads.h"
@@ -453,10 +453,10 @@ void nlopt_main(double (*ObjFun)(const std::vector<double>& X, std::vector<doubl
 											 // GN_DIRECT_L
 											//测试效果来看 LN_SBPLX、 GN_CRS2_LM  比较好
 
-	double tol = 1e-8;
+	//double tol = 1e-8;
 	opter.set_xtol_abs(1e-8);
 	opter.set_ftol_abs(1e-8);
-	opter.set_force_stop(1e-8);
+	//opter.set_force_stop(1e-8);
 	opter.set_maxeval(maxstep);        //优化该次数后停止
 
 	std::vector<double> dx{ 0.003,0.0005 };

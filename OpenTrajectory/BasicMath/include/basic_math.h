@@ -1,4 +1,4 @@
-#ifndef BASIC_MATH_H
+﻿#ifndef BASIC_MATH_H
 #define BASIC_MATH_H
 
 #include <cmath>
@@ -469,6 +469,6 @@ template <typename T> inline int binSearch(T* S, T const& e, int lo, int hi)
     return --lo;
 }
 
-void print_array(const double* array, int N, const char* str);
+void print_array(const double* array, int N, const char* str = nullptr);
 
 #endif // BASIC_MATH_H

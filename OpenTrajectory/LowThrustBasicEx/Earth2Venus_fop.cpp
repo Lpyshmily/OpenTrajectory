@@ -1,0 +1,41 @@
+#include "LowThrustBasicEx.h"
+
+void test_Earth2Venus_fop()
+{
+	double Tmax = 0.33;
+	double InitialMass = 1500.0;
+	double Isp = 3800.0;
+	double g0 = 9.80665;
+
+	LowThrustBasic Earth2Venus;
+	Earth2Venus.set_normalization_unit(GMofSun, AU, InitialMass);
+	Earth2Venus.set_parameters(InitialMass, Tmax, Isp, g0);
+	Earth2Venus.m_t0 = 0.0;
+	Earth2Venus.m_tf = 1000.0 * Day2Second / Earth2Venus.m_TUnit;
+
+	//归一化单位
+	double rvs_original[6] = { 9.708322E-1, 2.375844E-1, -1.671055E-6, -1.598191, 6.081958, 9.443368E-5 };
+	double rvt_original[6] = { -3.277178E-1, 6.389172E-1, 2.765929E-2, -6.598211, -3.412933, 3.340902E-1 };
+	//转化为归一化单位的春分点轨道根数
+	double rvs[6], rvt[6];
+	V_Copy(rvs, rvs_original, 6);
+	V_Copy(rvt, rvt_original, 6);
+	for (int i = 3; i < 6; ++i)
+	{
+		rvs[i] *= Earth2Venus.m_TUnit / 365.25 / Day2Second;
+		rvt[i] *= Earth2Venus.m_TUnit / 365.25 / Day2Second;
+	}
+	Earth2Venus.set_ee_by_rv(rvs, rvt, 3);
+
+	double epsi_start = 1.0, epsi_target = 0.0;
+
+	double lambda_rend[8], mf_rend;
+	int flag_rend = Earth2Venus.solve_ee_fop_rend(epsi_start, lambda_rend, mf_rend);
+	std::cout << "flag_rend: " << flag_rend << std::endl;
+	if (!flag_rend) return;
+	std::cout << "mf_rend: " << mf_rend * Earth2Venus.m_MUnit << " kg." << std::endl;
+	flag_rend = Earth2Venus.homotopy_ee_fop_rend(epsi_start, epsi_target, lambda_rend, mf_rend);
+	std::cout << "flag_rend: " << flag_rend << std::endl;
+	//if (!flag_rend) return;
+	//Earth2Venus.output_ee_fop_14d(epsi_target, lambda_rend, "../output/Earth2Venus_fop_rend.txt");
+}

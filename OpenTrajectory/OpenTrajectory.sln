@@ -13,6 +13,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BasicMath", "BasicMath\Basi
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BasicOrbit", "BasicOrbit\BasicOrbit.vcxproj", "{3C592385-DEBC-4F45-AB19-9053135C6C8D}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LowThrustBasic", "LowThrustBasic\LowThrustBasic.vcxproj", "{0E7EFB06-98C8-4898-816A-AC52D56740CA}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LowThrustBasicEx", "LowThrustBasicEx\LowThrustBasicEx.vcxproj", "{39405006-A251-4E30-8B29-6CB6E4D3E9E7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -37,6 +41,22 @@ Global
 		{3C592385-DEBC-4F45-AB19-9053135C6C8D}.Release|x64.Build.0 = Release|x64
 		{3C592385-DEBC-4F45-AB19-9053135C6C8D}.Release|x86.ActiveCfg = Release|Win32
 		{3C592385-DEBC-4F45-AB19-9053135C6C8D}.Release|x86.Build.0 = Release|Win32
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA}.Debug|x64.ActiveCfg = Debug|x64
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA}.Debug|x64.Build.0 = Debug|x64
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA}.Debug|x86.ActiveCfg = Debug|Win32
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA}.Debug|x86.Build.0 = Debug|Win32
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA}.Release|x64.ActiveCfg = Release|x64
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA}.Release|x64.Build.0 = Release|x64
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA}.Release|x86.ActiveCfg = Release|Win32
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA}.Release|x86.Build.0 = Release|Win32
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7}.Debug|x64.ActiveCfg = Debug|x64
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7}.Debug|x64.Build.0 = Debug|x64
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7}.Debug|x86.ActiveCfg = Debug|Win32
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7}.Debug|x86.Build.0 = Debug|Win32
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7}.Release|x64.ActiveCfg = Release|x64
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7}.Release|x64.Build.0 = Release|x64
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7}.Release|x86.ActiveCfg = Release|Win32
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -44,6 +64,8 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{3C4A660A-C588-4065-8562-589FA2F8EEEE} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{3C592385-DEBC-4F45-AB19-9053135C6C8D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{0E7EFB06-98C8-4898-816A-AC52D56740CA} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{39405006-A251-4E30-8B29-6CB6E4D3E9E7} = {F8E0EE06-68B8-4F00-BF96-71FF686EEBCE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {88B7A8C5-146A-431D-90CC-4BC05DEBA379}

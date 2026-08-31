@@ -1,4 +1,4 @@
-#ifndef _ODE45_H_
+﻿#ifndef _ODE45_H_
 #define _ODE45_H_
 #include<math.h>
 #include<iostream>

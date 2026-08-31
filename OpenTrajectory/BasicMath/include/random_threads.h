@@ -1,4 +1,4 @@
-#ifndef RANDOM_THREADS_H
+﻿#ifndef RANDOM_THREADS_H
 #define RANDOM_THREADS_H
 
 #include<random>
