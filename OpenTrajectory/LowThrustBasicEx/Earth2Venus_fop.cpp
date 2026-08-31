@@ -38,13 +38,13 @@ void test_Earth2Venus_fop()
 	std::cout << "transfer initial mass: " << mf_tran * Earth2Venus.m_MUnit << " kg." << std::endl;
 	flag_tran = Earth2Venus.homotopy_ee_fop_tran(epsi_start, epsi_target, lambda_tran, mf_tran);
 	std::cout << "transfer homotopy status: " << flag_tran << std::endl;
-	//if (!flag_tran) return;
-	//Earth2Venus.output_ee_fop_14d(epsi_target, lambda_tran, "../output/Earth2Venus_fop_tran.txt");
+	if (!flag_tran) return;
+	Earth2Venus.output_ee_fop_14d(epsi_target, lambda_tran, "./output/Earth2Venus_fop_tran.txt");
 
 	std::cout << "\n[Best Transfer Search]" << std::endl;
 	double lambda_tran_best[8], mf_tran_best;
 	int flag_tran_best = Earth2Venus.solve_ee_fop_tran_best(epsi_start, epsi_target, lambda_tran_best, mf_tran_best);
-	//Earth2Venus.output_ee_fop_14d(epsi_target, lambda_tran_best, "../output/Earth2Venus_fop_tran_best.txt");
+	Earth2Venus.output_ee_fop_14d(epsi_target, lambda_tran_best, "./output/Earth2Venus_fop_tran_best.txt");
 
 	std::cout << "\n[Rendezvous]" << std::endl;
 	double lambda_rend[8], mf_rend;
@@ -54,6 +54,6 @@ void test_Earth2Venus_fop()
 	std::cout << "rendezvous initial mass: " << mf_rend * Earth2Venus.m_MUnit << " kg." << std::endl;
 	flag_rend = Earth2Venus.homotopy_ee_fop_rend(epsi_start, epsi_target, lambda_rend, mf_rend);
 	std::cout << "rendezvous homotopy status: " << flag_rend << std::endl;
-	//if (!flag_rend) return;
-	//Earth2Venus.output_ee_fop_14d(epsi_target, lambda_rend, "../output/Earth2Venus_fop_rend.txt");
+	if (!flag_rend) return;
+	Earth2Venus.output_ee_fop_14d(epsi_target, lambda_rend, "./output/Earth2Venus_fop_rend.txt");
 }
