@@ -32,5 +32,8 @@
     <ClCompile Include="src\ee_fop_rend.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\ee_fop_tran.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

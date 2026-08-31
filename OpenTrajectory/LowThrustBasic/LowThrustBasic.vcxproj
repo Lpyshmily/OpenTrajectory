@@ -139,6 +139,7 @@
   <ItemGroup>
     <ClCompile Include="src\dyn.cpp" />
     <ClCompile Include="src\ee_fop_rend.cpp" />
+    <ClCompile Include="src\ee_fop_tran.cpp" />
     <ClCompile Include="src\LowThrustBasic.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
