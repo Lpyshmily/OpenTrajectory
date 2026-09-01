@@ -15,6 +15,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Earth2Flora_top.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
     <ClCompile Include="Earth2Venus_fop.cpp">
       <Filter>源文件</Filter>
     </ClCompile>

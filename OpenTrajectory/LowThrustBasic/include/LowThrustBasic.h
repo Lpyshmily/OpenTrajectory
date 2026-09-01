@@ -46,6 +46,11 @@ public:
 	double m_epsi_fop;
 	double m_lambda0_fop;
 
+	double m_TofTop;
+	int    m_RoundsTopRend;
+	double m_DthetaTopRend;
+	double m_LongitudeTopFixed;
+
 public:
 	LowThrustBasic();
 	void set_normalization_unit(double mu, double LU, double mass);

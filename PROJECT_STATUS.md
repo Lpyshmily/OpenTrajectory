@@ -25,11 +25,15 @@ OpenTrajectory 面向轨道转移与低推力轨迹设计，当前主要包含�
 - 已实现地球到金星示例的基础参数设置和轨道状态转换。
 - 已实现低推力燃料最优末端状态求解流程。
 - 已实现燃料最优末端状态求解的同伦推进流程。
+- 已将时间最优轨道转移、交会和定点搜索代码迁移到 `LowThrustBasic`，并纳入 Visual Studio 工程。
+- 已实现 `output_ee_top_14d`，按照与燃料最优轨迹一致的数据列输出时间最优轨迹的状态、协态、位置速度、哈密顿函数、开关函数、节流系数和 RTN 推力方向。
 - 已实现 `output_ee_fop_14d`，可按每圈约 1000 个离散节点输出归一化时间、14 维状态、位置速度、哈密顿函数、开关函数、节流系数和 RTN 推力方向；每个节点均从初始时刻独立积分得到。
 - 已将末端状态同伦算法抽取为通用接口：
   - `BasicMath/include/Homotopy.h`
   - `BasicMath/src/Homotopy.cpp`
 - 通用同伦接口支持求解回调、自适应步长和失败后二分回退。
+- 燃料最优转移、燃料最优交会、时间最优推力和时间最优定点经度同伦函数均已统一调用 `solve_homotopy`。
+- 已完成地球到 Flora 时间最优轨道转移与交会示例，并生成对应轨迹结果文件。
 
 ### 优化功能
 
@@ -42,13 +46,14 @@ OpenTrajectory 面向轨道转移与低推力轨迹设计，当前主要包含�
 - `BasicMath`：`Release|x64` 构建通过。
 - `LowThrustBasic`：`Debug|x64` 构建通过。
 - `LowThrustBasic`：`Release|x64` 构建通过。
+- `LowThrustBasicEx`：`Debug|x64` 构建和链接通过。
+- `LowThrustBasicEx`：`Release|x64` 构建和链接通过。
 - 地球到金星 MATLAB 绘图程序可通过切换一行相对路径，单独读取转移、最优转移或交会结果文件，并绘制原有结果图。
+- 地球到 Flora MATLAB 绘图程序可读取时间最优转移或交会结果，绘制完整开机轨迹、哈密顿函数、开关函数、节流系数、状态量和协态量，并已通过 MATLAB R2021b 运行验证。
 
 ## 当前已知问题
 
-- `LowThrustBasicEx` 当前没有在工程文件中添加对 `LowThrustBasic`、`BasicOrbit` 和 `BasicMath` 的项目引用，直接链接示例程序会产生 `LNK2019` 未解析外部符号错误。
-- 当前示例程序的 `main()` 只直接执行地球到金星案例，尚未实现运行时选择案例的菜单。
-- `LowThrustBasicEx` 尚未完成独立的 Debug/Release 构建验证。
+- 当前示例程序的 `main()` 仍通过注释代码选择并直接执行单个案例，目前默认执行地球到 Flora 案例，尚未实现运行时选择菜单。
 - 项目中部分已有源文件使用本地代码页编码，Visual Studio 构建时存在 `C4819` 编码警告。
 - `PSO_DE_NLOPT.cpp` 中的 `opter.set_force_stop(1e-8)` 参数类型为 `int`，`1e-8` 会转换为 `0`，因此没有达到设置数值容差的目的，应进一步确认并修正。
 
@@ -56,13 +61,12 @@ OpenTrajectory 面向轨道转移与低推力轨迹设计，当前主要包含�
 
 ### 高优先级
 
-- 修复 `LowThrustBasicEx` 的项目引用和链接配置。
 - 为 `LowThrustBasicEx` 增加可交互的案例选择菜单。
-- 完成 `LowThrustBasicEx` 的 Debug/Release 双配置构建和运行验证。
+- 为时间最优转移、交会和定点搜索流程补充可重复的数值回归测试。
 
 ### 中优先级
 
-- 将地球到金星、GTO 到 GEO 等案例拆分为独立的案例函数或案例模块，但保持一个统一的示例可执行项目。
+- 继续将地球到金星、地球到 Flora、GTO 到 GEO 等案例整理为独立案例函数或模块，同时保持一个统一的示例可执行项目。
 - 为每个案例整理输入参数、收敛条件、输出文件和运行结果。
 - 为同伦接口增加独立的边界条件、失败重试和参数方向测试。
 - 修正 `set_force_stop` 的误用，并补充 NLopt 停止条件说明。
@@ -88,6 +92,13 @@ OpenTrajectory 面向轨道转移与低推力轨迹设计，当前主要包含�
 
 ### 2026-09-01
 
+- 将 `ee_top.cpp`、`ee_top_tran.cpp`、`ee_top_rend.cpp` 和 `ee_top_fixed.cpp` 从旧 `GLTOT` 结构迁移到当前 `LowThrustBasic` 项目，移除旧头文件路径和全局 ODE 适配器，并加入工程及筛选器。
+- 补齐时间最优求解所需成员参数，统一打靶容差设置和 14 维轨迹输出格式；`LowThrustBasic` 已通过 Debug/Release x64 构建验证。
+- 将 `homotopy_ee_fop_tran`、`homotopy_ee_fop_rend`、`homotopy_Tmax_ee_top_tran` 和 `homotopy_Longitude_ee_top_fixed` 统一改为调用 `solve_homotopy`，并保留原有参数阈值、日志和推力同伦飞行时间缩放逻辑。
+- 将 `ee_fop_tran.cpp` 从本地代码页转换为 UTF-8，保留原有中文注释内容。
+- 将 `Earth2Flora_top.cpp` 适配到当前 `LowThrustBasicEx`，保留原有函数和变量命名，加入示例工程，并生成时间最优转移和交会轨迹结果。
+- 确认 `LowThrustBasicEx` 对 `BasicMath`、`BasicOrbit` 和 `LowThrustBasic` 的项目引用有效；示例项目已通过 Debug/Release x64 构建和链接验证。
+- 按照 `Earth2Venus_fop.m` 的数据读取与绘图风格更新 `Earth2Flora_top.m`；时间最优轨迹按全程开机统一绘制，不再识别或区分开机段和关机段，并已通过 MATLAB R2021b 运行验证。
 - 更新 `Earth2Venus_fop.m`，直接列出三个结果文件的完整相对路径，每次通过取消注释其中一行选择一个文件绘图。
 - 绘图内容保持为原有的轨迹、哈密顿函数、开关函数、节流系数、状态量和协态量，不再增加多结果对比图或额外数据校验。
 - 美化地球到金星结果图，统一图窗尺寸、字体、线宽、颜色和网格样式，并补充图题、坐标名称、图例以及状态量和协态量标签；已通过 MATLAB R2021b 运行验证。

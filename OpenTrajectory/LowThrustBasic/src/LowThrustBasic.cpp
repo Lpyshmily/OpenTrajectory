@@ -11,7 +11,8 @@ FopHomoType LowThrustBasic::fop_homo_flag = QS;
 LowThrustBasic::LowThrustBasic() : m_muNU(1.0), m_t0(0.0),
 m_ode45_top_abs_tol(1E-12), m_ode45_top_rel_tol(1E-10), m_shoot_top_tol(1E-10),
 m_ode45_fop_abs_tol(1E-12), m_ode45_fop_rel_tol(1E-10), m_shoot_fop_tol(1E-10),
-TOL_global(1E-10)
+TOL_global(1E-10), m_TofTop(0.0), m_RoundsTopRend(0), m_DthetaTopRend(0.0),
+m_LongitudeTopFixed(0.0)
 {
 	//
 }

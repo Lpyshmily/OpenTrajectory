@@ -1,4 +1,4 @@
-#include "LowThrustBasic.h"
+ï»¿#include "LowThrustBasic.h"
 
 #include "basic_math.h"
 #include "Homotopy.h"
@@ -9,9 +9,9 @@
 #include "dyn.h"
 
 /*
-* È¼ÁÏ×îÓÅ¡¢»ı·ÖĞÍĞÔÄÜÖ¸±ê¡¢ICN¡¢¹ìµÀ×ªÒÆ
-* x[8]£º7¸öĞ­Ì¬³õÖµ£¬¹éÒ»»¯³Ë×Ó
-* fvec[8]£º5¸öÄ©¶Ë×´Ì¬£¬Ä©¶ËÕæ¾­¶ÈĞ­Ì¬£¬Ä©¶ËÖÊÁ¿Ğ­Ì¬£¬¹éÒ»»¯Ìõ¼ş
+* ç‡ƒæ–™æœ€ä¼˜ã€ç§¯åˆ†å‹æ€§èƒ½æŒ‡æ ‡ã€ICNã€è½¨é“è½¬ç§»
+* x[8]ï¼š7ä¸ªåæ€åˆå€¼ï¼Œå½’ä¸€åŒ–ä¹˜å­
+* fvec[8]ï¼š5ä¸ªæœ«ç«¯çŠ¶æ€ï¼Œæœ«ç«¯çœŸç»åº¦åæ€ï¼Œæœ«ç«¯è´¨é‡åæ€ï¼Œå½’ä¸€åŒ–æ¡ä»¶
 */
 int fvec_ee_fop_tran(int n, const double* x, double* fvec, int iflag, const void* para)
 {
@@ -40,13 +40,13 @@ int fvec_ee_fop_tran(int n, const double* x, double* fvec, int iflag, const void
 }
 
 /*
-* flag_homo£ºÍ¬Â×ĞÎÊ½
-* epsi£ºÈ¼ÁÏ×îÓÅÍ¬Â×²ÎÊı
-* lambda[8]£º7¸öĞ­Ì¬³õÖµ£¬¹éÒ»»¯³Ë×Ó
+* flag_homoï¼šåŒä¼¦å½¢å¼
+* epsiï¼šç‡ƒæ–™æœ€ä¼˜åŒä¼¦å‚æ•°
+* lambda[8]ï¼š7ä¸ªåæ€åˆå€¼ï¼Œå½’ä¸€åŒ–ä¹˜å­
 */
 int LowThrustBasic::solve_ee_fop_tran(double epsi, double* lambda, double& mf)
 {
-	int flag = 0; //Çó½â³É¹¦ÔòÉèÖÃÎª1
+	int flag = 0; //æ±‚è§£æˆåŠŸåˆ™è®¾ç½®ä¸º1
 
 	m_epsi_fop = epsi;
 
@@ -71,8 +71,8 @@ int LowThrustBasic::solve_ee_fop_tran(double epsi, double* lambda, double& mf)
 		x[3] = cos(xx[0]) * cos(xx[1]) * sin(xx[2]) * cos(xx[4]) * cos(xx[6]);
 		x[4] = cos(xx[0]) * cos(xx[1]) * sin(xx[2]) * cos(xx[4]) * sin(xx[6]);
 		x[5] = cos(xx[0]) * cos(xx[1]) * sin(xx[2]) * sin(xx[4]);
-		x[6] = cos(xx[0]) * sin(xx[1]); //ÖÊÁ¿Ğ­Ì¬³õÖµÒ»¶¨ÎªÕı
-		x[7] = sin(xx[0]); //¹éÒ»»¯³Ë×ÓÎªÕı
+		x[6] = cos(xx[0]) * sin(xx[1]); //è´¨é‡åæ€åˆå€¼ä¸€å®šä¸ºæ­£
+		x[7] = sin(xx[0]); //å½’ä¸€åŒ–ä¹˜å­ä¸ºæ­£
 
 		int flag1 = T1.Solve(fvec_ee_fop_tran, x, fx, this);
 		if (flag1 > 0 && x[7] > 0.0 && V_Norm2(fx, num_var) < 1.0e-5)
@@ -98,7 +98,7 @@ int LowThrustBasic::solve_ee_fop_tran(double epsi, double* lambda, double& mf)
 
 int LowThrustBasic::solve_ee_fop_tran_initial_guess(double epsi, double* lambda, double& mf)
 {
-	int flag = 0; //Çó½â³É¹¦ÔòÉèÖÃÎª1
+	int flag = 0; //æ±‚è§£æˆåŠŸåˆ™è®¾ç½®ä¸º1
 
 	m_epsi_fop = epsi;
 
@@ -127,46 +127,24 @@ int LowThrustBasic::solve_ee_fop_tran_initial_guess(double epsi, double* lambda,
 	return flag;
 }
 
-//Í¬Â×²ÎÊı´Ó´óµ½Ğ¡
+// Continues the fuel-optimal transfer solution between homotopy parameters.
 int LowThrustBasic::homotopy_ee_fop_tran(double epsi_success, double epsi_target, double* lambda, double& mf)
 {
-	int flag = 0;
-	//±ä²½³¤Í¬Â×
-	double epsi_try, depsi;
-	do
-	{
-		depsi = epsi_target - epsi_success;
-		while (true)
+	return solve_homotopy(epsi_success, epsi_target, lambda,
+		[this, &mf](double epsi, double* currentLambda)
 		{
-			epsi_try = epsi_success + depsi;
-			std::cout << "epsi_try: " << epsi_try << std::endl;
-			flag = solve_ee_fop_tran_initial_guess(epsi_try, lambda, mf);
+			std::cout << "epsi_try: " << epsi << std::endl;
+			const int flag = solve_ee_fop_tran_initial_guess(epsi, currentLambda, mf);
 			if (flag)
 			{
 				std::cout << "mf: " << mf * m_MUnit << " kg." << std::endl;
-				print_array(lambda, 8, "lambda");
-				epsi_success = epsi_try;
-				break;
+				print_array(currentLambda, 8, "lambda");
 			}
-			else
-			{
-				depsi *= 0.5;
-				if (fabs(depsi) < 1E-5)
-				{
-					flag = 0;
-					break;
-				}
-			}
-		}
-		if (!flag)
-		{
-			break;
-		}
-	} while (fabs(epsi_target - epsi_success) > 1E-5);
-	return flag;
+			return flag;
+		});
 }
 
-// ¶à´ÎÖØ¸´¼ÆËã£¬Ñ°ÕÒepsi_target¶ÔÓ¦µÄ×îÓÅ½â
+// å¤šæ¬¡é‡å¤è®¡ç®—ï¼Œå¯»æ‰¾epsi_targetå¯¹åº”çš„æœ€ä¼˜è§£
 int LowThrustBasic::solve_ee_fop_tran_best(double epsi_start, double epsi_target, double* lambda_best, double& mf_best, int nmax)
 {
 	int flag = 0;

@@ -38,5 +38,17 @@
     <ClCompile Include="src\ee_fop_tran.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\ee_top.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ee_top_fixed.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ee_top_rend.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ee_top_tran.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

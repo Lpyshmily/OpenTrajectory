@@ -116,13 +116,6 @@ void LowThrustBasic::output_ee_fop_14d(double epsi, const double* lambda, const 
 				m_ode45_fop_abs_tol, m_ode45_fop_rel_tol);
 
 			output_ee_fop_14d_core(outputTime, outputState, fid);
-			if (nodeIndex == segmentNodeCount)
-			{
-				for (int i = 0; i < 14; ++i)
-				{
-					segmentStartState[i] = outputState[i];
-				}
-			}
 		}
 
 		V_Copy(segmentStartState, outputState, 14);

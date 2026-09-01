@@ -7,6 +7,10 @@
 
 #include "LowThrustBasic.h"
 
+// Runs the Earth-to-Venus fuel-optimal example.
 void test_Earth2Venus_fop();
+
+// Runs the Earth-to-Flora time-optimal example.
+void test_Earth2Flora_top();
 
 #endif
