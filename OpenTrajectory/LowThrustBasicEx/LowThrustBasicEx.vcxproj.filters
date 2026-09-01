@@ -24,6 +24,9 @@
     <ClCompile Include="LowThrustBasicEx.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="GTO2GEO_top.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="LowThrustBasicEx.h">

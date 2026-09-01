@@ -145,6 +145,7 @@
     <ClCompile Include="src\ee_top_fixed.cpp" />
     <ClCompile Include="src\ee_top_rend.cpp" />
     <ClCompile Include="src\ee_top_tran.cpp" />
+    <ClCompile Include="src\ee_top_tran_global.cpp" />
     <ClCompile Include="src\LowThrustBasic.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -13,4 +13,6 @@ void test_Earth2Venus_fop();
 // Runs the Earth-to-Flora time-optimal example.
 void test_Earth2Flora_top();
 
+void test_GTO2GEO_top_tran_global();
+
 #endif

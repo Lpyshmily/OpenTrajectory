@@ -50,5 +50,8 @@
     <ClCompile Include="src\ee_top_tran.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\ee_top_tran_global.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

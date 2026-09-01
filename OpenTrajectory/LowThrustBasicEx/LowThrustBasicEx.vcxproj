@@ -127,6 +127,7 @@
   <ItemGroup>
     <ClCompile Include="Earth2Flora_top.cpp" />
     <ClCompile Include="Earth2Venus_fop.cpp" />
+    <ClCompile Include="GTO2GEO_top.cpp" />
     <ClCompile Include="LowThrustBasicEx.cpp" />
   </ItemGroup>
   <ItemGroup>
